@@ -134,7 +134,8 @@ placeholder="https://example.com" required>
 </body>
 </html>
 """
-
+with app.app_context():
+    init_db()
 @app.route("/", methods=["GET", "POST"])
 def home():
     message = ""
